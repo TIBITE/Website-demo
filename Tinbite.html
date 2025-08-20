@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinbite</title>
+  <meta name="description" content="Personal portfolio website showcasing projects, skills, and ways to get in touch." />
+  <meta property="og:title" content="My Portfolio" />
+  <meta property="og:description" content="Personal portfolio website showcasing projects, skills, and ways to get in touch." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300c2ff'/%3E%3Ctext x='50' y='60' font-size='54' text-anchor='middle' fill='white' font-family='Arial, Helvetica, sans-serif'%3EM%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* ===== CSS RESET (trimmed) ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html:focus-within { scroll-behavior: smooth; }
+    body { min-height: 100vh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; }
+    input, button, textarea, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }/* ===== THEME ===== */
+:root {
+  --bg: #0b0f14;
+  --panel: #0f141b;
+  --text: #e7edf3;
+  --muted: #a1afc2;
+  --brand: #00c2ff;
+  --brand-2: #6cffbe;
+  --border: #1d2633;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+  --maxw: 1100px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f9fc; --panel: #ffffff; --text: #0b1320; --muted: #445167; --border: #e6ebf2; --shadow: 0 10px 30px rgba(2,18,46,.08);
+  }
+}
+body { background: radial-gradient(1200px 800px at 80% -10%, rgba(0,194,255,.15), transparent 50%), var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+/* ===== LAYOUT ===== */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(16px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; gap: 12px; align-items: center; font-weight: 800; letter-spacing: .3px; }
+.brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); display: grid; place-items: center; color: #001018; font-weight: 900; }
+.links { display: flex; gap: 22px; align-items: center; }
+.links a { padding: 8px 10px; border-radius: 10px; opacity: .9; }
+.links a:hover, .links a:focus { background: var(--panel); border: 1px solid var(--border); outline: none; }
+.menu-btn { display: none; border: 1px solid var(--border); background: var(--panel); border-radius: 12px; padding: 8px 10px; }
+
+/* ===== HERO ===== */
+.hero { padding: clamp(48px, 10vw, 120px) 0 60px; }
+.hero-wrap { display: grid; gap: 28px; grid-template-columns: 1.15fr .85fr; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--muted); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 99px; background: radial-gradient(circle at 30% 30%, #fff, #fff0 60%), var(--brand); box-shadow: 0 0 14px var(--brand); }
+h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.1; letter-spacing: -0.02em; }
+.lead { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 60ch; }
+.cta { display: flex; gap: 14px; margin-top: 24px; }
+.btn { border-radius: 12px; padding: 12px 16px; border: 1px solid var(--border); background: var(--panel); box-shadow: var(--shadow); cursor: pointer; }
+.btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #001018; font-weight: 700; border: none; }
+.btn:hover { transform: translateY(-1px); }
+
+.portrait { justify-self: end; width: min(360px, 100%); aspect-ratio: 1/1; border-radius: 24px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(0,194,255,.2), rgba(108,255,190,.2)); position: relative; overflow: hidden; }
+.portrait::after { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 300px at 30% 20%, rgba(255,255,255,.12), transparent 60%); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.02); }
+
+/* ===== SECTION WRAPPER ===== */
+section { padding: 72px 0; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.section-head h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.01em; }
+.muted { color: var(--muted); font-size: 14px; }
+
+/* ===== ABOUT ===== */
+.about { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+
+/* ===== SKILLS ===== */
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.skill { padding: 16px; border: 1px solid var(--border); background: color-mix(in srgb, var(--panel) 85%, transparent); border-radius: 14px; display: flex; align-items: center; justify-content: space-between; }
+.skill b { font-size: 15px; }
+
+/* ===== PROJECTS ===== */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.project { overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+.thumb { aspect-ratio: 16/10; background: linear-gradient(135deg, rgba(0,194,255,.12), rgba(108,255,190,.12)); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.quote { font-size: 15px; color: var(--muted); }
+.author { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.avatar { width: 36px; height: 36px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+
+/* ===== CONTACT ===== */
+form { display: grid; gap: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+input, textarea { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+textarea { resize: vertical; min-height: 120px; }
+.helper { font-size: 13px; color: var(--muted); }
+
+/* ===== FOOTER ===== */
+footer { border-top: 1px solid var(--border); padding: 24px 0 48px; color: var(--muted); }
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .hero-wrap { grid-template-columns: 1fr; }
+  .portrait { justify-self: start; }
+  .about { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .testimonials { grid-template-columns: 1fr 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 1fr; }
+  .menu-btn { display: inline-flex; }
+  .links { position: fixed; inset: 64px 0 auto 0; height: 0; overflow: hidden; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); transition: height .3s ease; }
+  .links.open { height: 240px; }
+  .links a { padding: 14px 22px; border-radius: 0; border-top: 1px solid var(--border); }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="logo" aria-hidden="true">T</span>
+        <span>MyPortfolio</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav">☰ Menu</button>
+      <div id="mobile-nav" class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="reveal">
+          <span class="eyebrow"><span class="dot"></span> Available for freelance work</span>
+          <h1 style="margin-top:12px;">Hi, I’m <span style="background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent;">Tinbite Ermiyas</span> — a web developer who builds fast, accessible websites.</h1>
+          <p class="lead" style="margin-top:10px;">I create delightful digital experiences with clean code and thoughtful design. Below are some selected Skills and the things I love working on.</p>
+          <div class="cta">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
+          </div>
+        </div>
+        <div class="portrait reveal" aria-hidden="true">
+          <img src=tinba.jpg alt="Abstract developer workspace" />
+        </div>
+      </div>
+    </section><!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <h2>About</h2>
+      <p class="muted">A quick snapshot of who I am and how I work.</p>
+    </div>
+    <div class="about">
+      <div class="card reveal">
+        <h3>Who I am</h3>
+        <p style="margin-top:8px;">I’m a front‑end / full‑stack developer focused on crafting performant, accessible, and beautiful web apps. I enjoy turning complex problems into simple, elegant solutions.</p>
+      </div>
+      <div class="card reveal">
+        <h3>How I work</h3>
+        <p style="margin-top:8px;">I value clear communication, rapid iteration, and maintainable code. I use modern tooling and best practices to ship features users love.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <p class="muted">A few technologies I’ve been working with recently.</p>
+    </div>
+    <div class="skills">
+      <div class="skill reveal"><b>HTML5</b><span class="tag">Semantic</span></div>
+      <div class="skill reveal"><b>CSS3</b><span class="tag">Flex/Grid</span></div>
+      <div class="skill reveal"><b>JavaScript</b><span class="tag">ES6+</span></div>
+      <div class="skill reveal"><b>Accessibility</b><span class="tag">WCAG</span></div>
+      <div class="skill reveal"><b>Responsive Design</b><span class="tag">Mobile‑first</span></div>
+      <div class="skill reveal"><b>Performance</b><span class="tag">Lighthouse</span></div>
+      <div class="skill reveal"><b>Git</b><span class="tag">Workflow</span></div>
+      <div class="skill reveal"><b>APIs</b><span class="tag">REST/JSON</span></div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <p class="muted">Have a question or want to work together? Let’s talk.</p>
+    </div>
+    <div class="card reveal">
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="your email@gmail.com" required />
+          </div>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <div class="helper">Contact me for more </div>
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="submit" class="btn primary">Send Message</button>
+          <button type="button" id="downloadBtn" class="btn" title="Download this page as index.html">Download</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div style="display:flex; gap:12px;">
+            <small>© <span id="year"></span><span style="background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent;"> Tinbite Ermiyas</span></small>
+        </div>
+      <div style="display:flex; gap:12px;">
+        <a class="muted" href="http://T.me//OTP_less" aria-label="Telegram link">Telegram</a>
+        <a class="muted" href="https://www.instagram.com/tinbiteittf?igsh=MTh3dDJydnhrOW95" aria-label="Instagram link">Instagram</a>
+        <a class="muted" href="https://www.facebook.com/tinbite.ittf" aria-label="facebook link">facebook</a>
+      </div>
+    </div>
+  </footer>  <script>
+    // ===== Mobile nav toggle =====
+    const menuBtn = document.querySelector('.menu-btn');
+    const links = document.querySelector('.links');
+    menuBtn?.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Close menu on link click (mobile)
+    links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+    // ===== Reveal on scroll =====
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ===== Footer year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Simple contact validation (front‑end only) =====
+    const form = document.getElementById('contactForm');
+    form?.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name')?.toString().trim();
+      const email = data.get('email')?.toString().trim();
+      const message = data.get('message')?.toString().trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '');
+      if (!name || !emailOk || !message) {
+        alert('Please fill out all fields with a valid email.');
+        return;
+      }
+      alert('Thanks! This demo form does not send yet. Connect it to your backend or a form service.');
+    });
+
+    // ===== Download as index.html =====
+    document.getElementById('downloadBtn')?.addEventListener('click', () => {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    });
+  </script></body>
+</html>
